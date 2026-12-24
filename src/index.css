@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #09090b;
+  --color-surface: #141417;
+  --color-raised: #1e1e22;
+  --color-line: #2c2c32;
+  --color-text: #f4f3f1;
+  --color-muted: #a5a4a9;
+  --color-accent: #c9252f;
+  --color-accent-bright: #ff5a61;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink font-sans text-text antialiased;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  select,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+}
+
+/* Archivo's width axis gives titles a wide, marquee-like cut from one font. */
+@utility display {
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+@utility gutter {
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-semibold whitespace-nowrap transition-colors disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply btn bg-accent text-white hover:bg-[#ad1d26];
+}
+
+@utility btn-light {
+  @apply btn bg-text text-ink hover:bg-white/80;
+}
+
+@utility btn-quiet {
+  @apply btn bg-white/12 text-text hover:bg-white/20;
+}
+
+@utility field {
+  @apply min-h-11 w-full rounded-md border border-line bg-surface px-3.5 text-base text-text placeholder:text-muted;
+}
+
+@utility scroll-button {
+  @apply grid size-9 place-items-center rounded-md text-muted hover:bg-white/10 hover:text-text;
+}
+
+/* Range input whose filled part is driven by --fill. */
+.slider {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to right,
+      var(--color-accent-bright) var(--fill),
+      rgb(255 255 255 / 0.3) var(--fill)
+    );
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: var(--color-text);
+  }
+  &::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.3);
+  }
+  &::-moz-range-progress {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-accent-bright);
+  }
+  &::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
