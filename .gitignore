@@ -1,0 +1,16 @@
+node_modules
+dist
+coverage
+test-results
+playwright-report
+*.log
+
+# Secrets: only the empty template is committed
+.env*
+!.env.example
+
+.claude/
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
